@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Email Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Phishing Email Detector</h1>
+        <p>Machine Learning Based Email Security System</p>
+    </header>
+
+    <section class="accuracy">
+        <h2>{{ accuracy }}%</h2>
+        <p>Sample Dataset Test Accuracy</p>
+    </section>
+
+    <section class="scanner">
+        <h2>Analyze Email</h2>
+
+        <form method="POST">
+
+            <textarea
+                name="email"
+                rows="7"
+                placeholder="Paste email content here..."
+                required>{{ email_text }}</textarea>
+
+            <button type="submit">Detect Phishing</button>
+
+        </form>
+    </section>
+
+    {% if result %}
+
+    <section class="result">
+
+        <h2>Detection Result</h2>
+
+        {% if result.label == "Phishing" %}
+            <div class="phishing">PHISHING EMAIL</div>
+            <p>Warning: This email has suspicious characteristics.</p>
+        {% else %}
+            <div class="safe">SAFE EMAIL</div>
+            <p>This email was classified as safe by the model.</p>
+        {% endif %}
+
+        <p class="confidence">
+            Model Confidence: {{ result.confidence }}%
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <section class="matrix">
+
+        <h2>Confusion Matrix</h2>
+        <p>Rows = Actual | Columns = Predicted</p>
+
+        <table>
+            <tr>
+                <th></th>
+                <th>Phishing</th>
+                <th>Safe</th>
+            </tr>
+
+            <tr>
+                <th>Phishing</th>
+                <td>{{ matrix[0][0] }}</td>
+                <td>{{ matrix[0][1] }}</td>
+            </tr>
+
+            <tr>
+                <th>Safe</th>
+                <td>{{ matrix[1][0] }}</td>
+                <td>{{ matrix[1][1] }}</td>
+            </tr>
+        </table>
+
+    </section>
+
+    <footer>
+        Phishing Email Detection | Machine Learning Mini Project
+    </footer>
+
+</div>
+
+</body>
+</html>

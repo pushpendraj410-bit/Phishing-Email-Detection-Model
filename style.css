@@ -1,0 +1,144 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101827;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+.accuracy,
+.scanner,
+.result,
+.matrix {
+    background: #1e293b;
+    padding: 23px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.accuracy {
+    text-align: center;
+}
+
+.accuracy h2 {
+    color: #4ade80;
+    font-size: 36px;
+}
+
+.accuracy p {
+    color: #cbd5e1;
+    margin-top: 8px;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.phishing,
+.safe {
+    padding: 14px;
+    text-align: center;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.phishing {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.safe {
+    background: #14532d;
+    color: #86efac;
+}
+
+.confidence {
+    margin-top: 12px;
+}
+
+.matrix p {
+    color: #94a3b8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #475569;
+    padding: 13px;
+}
+
+th {
+    color: #38bdf8;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+}
